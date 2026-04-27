@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<!--
+  CA2 — Personal Portfolio + Chat
+  File: chat.html
+  Description: Real-time chat page. Sidebar lists active users; the
+               main panel holds the message history, a typing indicator,
+               and the message input form.
+
+  All real-time behaviour is in /js/client.js. The page itself only
+  provides the empty containers the client populates.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Real-time chat application built with Node.js and Socket.io." />
+    <title>Chat — Leith Issoufou</title>
+
+    <!-- Bootstrap 5 + Icons + Google Fonts (consistent with other pages) -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/demo.css" />
+  </head>
+
+  <body>
+    <!-- =========================================================
+         NAVIGATION (identical — "Chat" active)
+         ========================================================= -->
+    <nav
+      class="navbar navbar-expand-lg sticky-top"
+      aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          Leith Issoufou<span>.</span>
+        </a>
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+          aria-controls="mainNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About Me</a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link active"
+                aria-current="page"
+                href="chat.html">Chat</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- =========================================================
+         CHAT SHELL — sidebar + main panel
+         ========================================================= -->
+    <main class="chat-shell" aria-label="Chat application">
+
+      <!-- ----- Sidebar: active users list -------------------- -->
+      <aside class="sidenav" aria-label="Active users sidebar">
+        <div class="inbox__people">
+          <h4>
+            <i class="bi bi-people-fill" aria-hidden="true"></i>
+            Active users
+            <!-- Count chip is updated by client.js -->
+            <span class="users-count" aria-live="polite">0</span>
+          </h4>
+          <p class="you-label">
+            You are: <strong id="self-label">connecting…</strong>
+          </p>
+          <!--
+            Each connected user is appended here as:
+              <div class="chat_id <username>-userlist">
+                <span class="dot"></span><h5>username</h5>
+              </div>
+          -->
+        </div>
+      </aside>
+
+      <!-- ----- Main panel: header + history + input ---------- -->
+      <section class="content" aria-label="Chat conversation">
+        <header class="chat-header">
+          <h2>
+            <i class="bi bi-chat-dots me-2" aria-hidden="true"></i>
+            Live chat room
+          </h2>
+          <p>
+            Open this page in another tab (or share with a classmate) to
+            test it. Messages, joins, leaves and typing all update live.
+          </p>
+        </header>
+
+        <!-- Scrollable message history (populated by client.js) -->
+        <div class="messages__history" aria-live="polite" aria-atomic="false">
+          <!-- New chat / activity bubbles get appended here -->
+        </div>
+
+        <!-- Typing indicator (visibility toggled via .is-active) -->
+        <div
+          class="typing__indicator"
+          aria-live="polite"
+          aria-atomic="true">
+          <span class="typing-text">…</span>
+          <span class="dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+        </div>
+
+        <!-- Message input form -->
+        <form class="message_form" aria-label="Send a message">
+          <label for="message-input" class="visually-hidden">
+            Type a message
+          </label>
+          <input
+            id="message-input"
+            type="text"
+            class="message_form__input"
+            placeholder="Type a message…"
+            autocomplete="off"
+            maxlength="500" />
+          <button class="message_form__button" type="submit">
+            Send <i class="bi bi-send-fill ms-1" aria-hidden="true"></i>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         SCRIPTS
+         Order matters: socket.io.js is served by the server itself
+         once Express + socket.io are running, then our client.
+         ========================================================= -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/client.js"></script>
+    <!-- Bootstrap bundle for navbar collapse -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc4s9bIOgUxi8T/jzmokwIxHT9pVAqY+ziLSKQU3v4Dm"
+      crossorigin="anonymous"></script>
+  </body>
+</html>
