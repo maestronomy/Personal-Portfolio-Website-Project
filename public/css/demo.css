@@ -1,0 +1,338 @@
+/*
+  CA2 — Personal Portfolio + Chat
+  File: demo.css
+  Description: Chat-page-specific styles. Layout is sidebar + main panel.
+               The site navbar (from style.css) sits on top, so the chat
+               area starts below it.
+*/
+
+/* ============================================================
+   1. Layout container
+   The chat area fills the viewport below the site navbar.
+   The navbar is roughly 64px tall — we account for that here.
+   ============================================================ */
+.chat-shell {
+  display: flex;
+  height: calc(100vh - 64px);
+  background-color: var(--color-light);
+}
+
+/* ============================================================
+   2. Sidebar – active users list
+   ============================================================ */
+.sidenav {
+  width: 240px;
+  flex: 0 0 240px;
+  background-color: var(--color-dark);
+  color: #ffffff;
+  padding: 1.25rem 1rem;
+  overflow-y: auto;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.inbox__people {
+  padding: 0;
+}
+
+.inbox__people h4 {
+  color: #ffffff;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+  margin: 0 0 0.25rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.inbox__people .users-count {
+  display: inline-block;
+  background-color: var(--color-secondary);
+  color: #ffffff;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.05rem 0.55rem;
+  border-radius: 999px;
+  margin-left: auto;
+}
+
+.inbox__people .you-label {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0 0 1rem 0;
+}
+
+.chat_id {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 6px;
+  margin-bottom: 0.35rem;
+  background-color: rgba(255, 255, 255, 0.04);
+  transition: background-color var(--transition);
+}
+
+.chat_id:hover { background-color: rgba(255, 255, 255, 0.09); }
+
+.chat_id .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #4ade80;        /* online green */
+  flex: 0 0 9px;
+  box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.25);
+}
+
+.chat_id h5 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.95);
+  font-family: "Source Sans 3", sans-serif;
+  word-break: break-all;
+}
+
+.chat_id.is-self h5::after {
+  content: " (you)";
+  color: var(--color-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* ============================================================
+   3. Main chat content area
+   ============================================================ */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  min-width: 0;                     /* prevents long words overflowing */
+}
+
+.chat-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+  background-color: #ffffff;
+}
+
+.chat-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: var(--color-primary);
+}
+
+.chat-header p {
+  margin: 0.25rem 0 0 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+/* ----- Message history scroll area --------------------------- */
+.messages__history {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Custom scrollbar (WebKit) */
+.messages__history::-webkit-scrollbar { width: 8px; }
+.messages__history::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+}
+.messages__history::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* ----- Message bubbles --------------------------------------- */
+.incoming__message,
+.outgoing__message {
+  display: flex;
+  max-width: 75%;
+}
+
+.incoming__message { align-self: flex-start; }
+.outgoing__message { align-self: flex-end; }
+
+.received__message,
+.sent__message {
+  padding: 0.65rem 1rem;
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  word-wrap: break-word;
+}
+
+.received__message {
+  background-color: var(--color-light);
+  color: var(--color-text);
+  border-top-left-radius: 4px;
+}
+
+.sent__message {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border-top-right-radius: 4px;
+}
+
+.sent__message p,
+.received__message p {
+  margin: 0 0 0.25rem 0;
+  line-height: 1.45;
+}
+
+.message__info {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  margin-top: 0.15rem;
+  align-items: center;
+}
+
+.received__message .message__info { color: var(--color-muted); }
+.sent__message     .message__info { color: rgba(255, 255, 255, 0.75); justify-content: flex-end; }
+
+.message__author {
+  font-weight: 600;
+}
+
+/* ----- Activity notifications (join / leave) ----------------- */
+.activity__notice {
+  align-self: center;
+  font-size: 0.82rem;
+  color: var(--color-muted);
+  background-color: rgba(15, 76, 92, 0.06);
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  font-style: italic;
+  max-width: 75%;
+  text-align: center;
+}
+
+.activity__notice.joined { color: #15803d; background-color: rgba(34, 197, 94, 0.08); }
+.activity__notice.left   { color: #b45309; background-color: rgba(217, 119, 6, 0.08); }
+
+/* ============================================================
+   4. Typing indicator
+   Sits just above the input form. Hidden by default; .is-active
+   reveals it. Animated dots give the live feel.
+   ============================================================ */
+.typing__indicator {
+  height: 1.5rem;
+  padding: 0 1.5rem 0.4rem;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  font-style: italic;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  visibility: hidden;
+}
+
+.typing__indicator.is-active { visibility: visible; }
+
+.typing__indicator .dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.typing__indicator .dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  opacity: 0.4;
+  animation: typing-bounce 1.2s infinite;
+}
+
+.typing__indicator .dots span:nth-child(2) { animation-delay: 0.15s; }
+.typing__indicator .dots span:nth-child(3) { animation-delay: 0.30s; }
+
+@keyframes typing-bounce {
+  0%, 60%, 100% { transform: translateY(0);    opacity: 0.4; }
+  30%           { transform: translateY(-4px); opacity: 1;   }
+}
+
+/* ============================================================
+   5. Message input form
+   ============================================================ */
+.message_form {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--color-border);
+  background-color: #ffffff;
+}
+
+.message_form__input {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: #ffffff;
+  color: var(--color-text);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.message_form__input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(15, 76, 92, 0.15);
+}
+
+.message_form__button {
+  padding: 0.7rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.message_form__button:hover,
+.message_form__button:focus {
+  background-color: var(--color-secondary);
+  outline: none;
+}
+
+.message_form__button:disabled {
+  background-color: var(--color-muted);
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   6. Responsive overrides
+   ============================================================ */
+@media (max-width: 768px) {
+  .chat-shell { flex-direction: column; height: auto; min-height: calc(100vh - 64px); }
+
+  .sidenav {
+    width: 100%;
+    flex: 0 0 auto;
+    max-height: 200px;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .messages__history { min-height: 50vh; }
+
+  .incoming__message,
+  .outgoing__message { max-width: 90%; }
+}
+
+@media (max-width: 480px) {
+  .chat-header   { padding: 0.75rem 1rem; }
+  .messages__history,
+  .message_form  { padding-left: 1rem; padding-right: 1rem; }
+}

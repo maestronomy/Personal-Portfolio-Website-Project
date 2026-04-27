@@ -1,0 +1,515 @@
+/*
+  CA2 — Personal Portfolio + Chat
+  File: style.css
+  Description: Site-wide stylesheet shared by index.html and about.html.
+               Sets the colour palette, typography, navbar, hero banner,
+               cards, footer, and responsive breakpoints.
+*/
+
+/* ============================================================
+   1. CSS custom properties (design tokens)
+   ============================================================ */
+:root {
+  /* Colour palette – cool teal + warm accent */
+  --color-primary:   #0f4c5c;   /* deep teal — headings, navbar */
+  --color-secondary: #e36414;   /* warm orange — accents, buttons */
+  --color-accent:    #5f9ea0;   /* mid teal — supporting elements */
+  --color-dark:      #0a2326;   /* near-black — banner backgrounds, footer */
+  --color-light:     #f6f3ee;   /* warm off-white — alternating sections */
+  --color-text:      #1f2933;   /* body text */
+  --color-muted:     #5b6770;   /* secondary text */
+  --color-border:    #d8d4cc;   /* hairline dividers */
+
+  /* Spacing scale */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 6rem;
+
+  /* Other tokens */
+  --radius:    0.5rem;
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.08);
+  --transition: 0.2s ease-in-out;
+}
+
+/* ============================================================
+   2. Base reset + typography
+   ============================================================ */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Source Sans 3", "Segoe UI", Tahoma, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-text);
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Playfair Display", Georgia, serif;
+  color: var(--color-primary);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 0;
+}
+
+h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); }
+h3 { font-size: 1.5rem; }
+
+a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+a:hover,
+a:focus { color: var(--color-primary); text-decoration: underline; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+/* ============================================================
+   3. Navigation bar
+   ============================================================ */
+.navbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.75rem 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.navbar-brand {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--color-primary) !important;
+  letter-spacing: 0.5px;
+}
+
+.navbar-brand span {
+  color: var(--color-secondary);
+}
+
+.navbar .nav-link {
+  color: var(--color-text) !important;
+  font-weight: 500;
+  padding: 0.5rem 1rem !important;
+  position: relative;
+  transition: color var(--transition);
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus,
+.navbar .nav-link.active {
+  color: var(--color-primary) !important;
+}
+
+.navbar .nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.25rem;
+  height: 2px;
+  background-color: var(--color-secondary);
+}
+
+/* ============================================================
+   4. Hero banner (homepage)
+   ============================================================ */
+.site-banner {
+  background:
+    linear-gradient(135deg, rgba(10, 35, 38, 0.88), rgba(15, 76, 92, 0.78)),
+    radial-gradient(circle at 20% 30%, var(--color-accent) 0%, transparent 60%),
+    radial-gradient(circle at 80% 70%, var(--color-secondary) 0%, transparent 55%),
+    var(--color-dark);
+  color: #ffffff;
+  text-align: center;
+  padding: var(--space-xl) var(--space-sm);
+}
+
+.banner-content { max-width: 760px; margin: 0 auto; }
+
+.banner-eyebrow {
+  font-size: 0.95rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.banner-title {
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.banner-title span {
+  display: block;
+  font-size: 0.5em;
+  font-weight: 400;
+  font-style: italic;
+  margin-top: 0.5rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.banner-divider {
+  width: 80px;
+  height: 3px;
+  background-color: var(--color-secondary);
+  margin: 1.5rem auto;
+  border: none;
+}
+
+.banner-subtitle {
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 1.75rem;
+}
+
+.btn-banner {
+  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  background-color: var(--color-secondary);
+  color: #ffffff;
+  border: 2px solid var(--color-secondary);
+  border-radius: var(--radius);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all var(--transition);
+}
+
+.btn-banner:hover,
+.btn-banner:focus {
+  background-color: transparent;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* ============================================================
+   5. Sections
+   ============================================================ */
+.section {
+  padding: var(--space-xl) 0;
+}
+
+.section-alt {
+  background-color: var(--color-light);
+}
+
+.section-dark {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.section-dark h2 { color: #ffffff; }
+
+.section-title {
+  text-align: center;
+  margin-bottom: var(--space-md);
+}
+
+.section-title .subtitle {
+  color: var(--color-muted);
+  font-size: 1.05rem;
+  margin-bottom: 1rem;
+}
+
+.title-line {
+  width: 60px;
+  height: 3px;
+  background-color: var(--color-secondary);
+  margin: 0 auto;
+}
+
+.card-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.btn-card {
+  display: inline-block;
+  padding: 0.5rem 1.25rem;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border-radius: var(--radius);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: background-color var(--transition);
+}
+
+.btn-card:hover,
+.btn-card:focus {
+  background-color: var(--color-secondary);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* ============================================================
+   6. About / profile card
+   ============================================================ */
+.profile-photo {
+  width: 280px;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid #ffffff;
+  box-shadow: var(--shadow-md);
+  margin: 0 auto;
+}
+
+.profile-photo-placeholder {
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background:
+    linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 5rem;
+  font-weight: 700;
+  border: 5px solid #ffffff;
+  box-shadow: var(--shadow-md);
+  margin: 0 auto;
+}
+
+/* ============================================================
+   7. Interest / hobby cards (about page)
+   ============================================================ */
+.interest-card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  height: 100%;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.interest-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.interest-card .icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--color-light);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.interest-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.interest-card p {
+  color: var(--color-muted);
+  margin-bottom: 0;
+}
+
+/* ============================================================
+   8. Stats band
+   ============================================================ */
+.stat-item {
+  padding: 1rem;
+}
+
+.stat-number {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.stat-label {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.05em;
+}
+
+/* ============================================================
+   9. Skills / progress bars
+   ============================================================ */
+.skill-row {
+  margin-bottom: 1.25rem;
+}
+
+.skill-row .skill-name {
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.35rem;
+}
+
+.skill-bar {
+  width: 100%;
+  height: 10px;
+  background-color: var(--color-light);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.skill-bar-fill {
+  height: 100%;
+  background:
+    linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  border-radius: 999px;
+}
+
+/* ============================================================
+   10. Timeline (about page)
+   ============================================================ */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+  border-left: 2px solid var(--color-border);
+  margin: 0;
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0.5rem 0 1.5rem 0;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -2.5rem;
+  top: 0.85rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--color-secondary);
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 2px var(--color-secondary);
+}
+
+.timeline-date {
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.timeline-item h4 {
+  font-size: 1.15rem;
+  margin: 0.25rem 0 0.4rem 0;
+}
+
+.timeline-item p {
+  color: var(--color-muted);
+  margin: 0;
+}
+
+/* ============================================================
+   11. Footer
+   ============================================================ */
+.site-footer {
+  background-color: var(--color-dark);
+  color: rgba(255, 255, 255, 0.85);
+  padding: var(--space-md) 0 var(--space-sm) 0;
+  margin-top: var(--space-md);
+}
+
+.footer-brand {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+}
+
+.footer-brand span { color: var(--color-secondary); }
+
+.site-footer h5 {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+  margin-bottom: 0.75rem;
+}
+
+.site-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.site-footer ul li {
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.site-footer a {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.site-footer a:hover,
+.site-footer a:focus {
+  color: var(--color-secondary);
+}
+
+.footer-divider {
+  border-color: rgba(255, 255, 255, 0.15);
+  margin: 1.5rem 0 1rem 0;
+}
+
+.footer-bottom p {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0;
+}
+
+/* ============================================================
+   12. Utility helpers
+   ============================================================ */
+.text-primary-dark { color: var(--color-primary); }
+.bg-light-warm    { background-color: var(--color-light); }
+
+/* ============================================================
+   13. Responsive overrides
+   ============================================================ */
+@media (max-width: 992px) {
+  .section { padding: var(--space-lg) 0; }
+  .site-banner { padding: var(--space-lg) var(--space-sm); }
+}
+
+@media (max-width: 768px) {
+  .profile-photo,
+  .profile-photo-placeholder {
+    width: 220px;
+    height: 220px;
+    font-size: 4rem;
+  }
+  .stat-number { font-size: 2rem; }
+}
+
+@media (max-width: 480px) {
+  .banner-subtitle { font-size: 1rem; }
+  .btn-banner      { width: 100%; }
+  .navbar-brand    { font-size: 1.25rem; }
+  .timeline        { padding-left: 1.5rem; }
+  .timeline-item::before { left: -2rem; }
+}
