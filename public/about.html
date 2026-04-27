@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<!--
+  CA2 — Personal Portfolio + Chat
+  File: about.html
+  Description: Detail page covering background, comfort levels with
+               different languages, a personal timeline, modules
+               taken, hobbies, and projects worked on. Uses the same
+               shared navbar / footer / colour palette as index.html
+               for design consistency.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="More about Leith Issoufou — courses studied, professional interests, hobbies and achievements." />
+    <title>About Me — Leith Issoufou</title>
+
+    <!-- Bootstrap 5 + Icons + Google Fonts (same as index.html) -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <!-- =========================================================
+         NAVIGATION (identical to index.html — "About Me" active)
+         ========================================================= -->
+    <nav
+      class="navbar navbar-expand-lg sticky-top"
+      aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          Leith Issoufou<span>.</span>
+        </a>
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+          aria-controls="mainNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link active"
+                aria-current="page"
+                href="about.html">About Me</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="chat.html">Chat</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- =========================================================
+         PAGE HEADER (smaller banner — re-uses .site-banner)
+         ========================================================= -->
+    <header class="site-banner" role="banner" style="padding-top: 4rem; padding-bottom: 4rem;">
+      <div class="banner-content">
+        <p class="banner-eyebrow">More about me</p>
+        <h1 class="banner-title">
+          Leith Issoufou
+          <span>22 · Aberdeen · first-year Computing Science</span>
+        </h1>
+      </div>
+    </header>
+
+    <main>
+      <!-- =======================================================
+           SECTION 1 — Bio paragraph + skills mini-bars
+           Bootstrap row: 7-column text, 5-column skill list
+           ======================================================= -->
+      <section class="section" aria-labelledby="bio-heading">
+        <div class="container">
+          <div class="row g-5">
+            <!-- Text column (7) -->
+            <div class="col-md-7">
+              <p class="card-tag">Background</p>
+              <h2 id="bio-heading">Who I am</h2>
+              <hr class="banner-divider" style="margin: 1rem 0 1.5rem 0;" />
+
+              <p>
+                I'm <strong>Leith Issoufou</strong>, 22, a
+                <strong>first-year</strong> student studying
+                <strong>Computing Science</strong> at the
+                <strong>University of Aberdeen</strong>. I'm based here in
+                Aberdeen and I came into this course after spending some time
+                figuring out which direction I actually wanted to go in — I
+                started university back in 2023 on a different path before
+                switching over to Computing Science in 2025.
+              </p>
+
+              <p>
+                What pulled me toward Computing Science in the first place
+                was a curiosity for the more <em>scientific</em> side of how
+                software actually works under the hood. Since starting the
+                course I've been most drawn to <strong>web development</strong>,
+                <strong>cybersecurity</strong>, and the place where
+                <strong>cybersecurity and AI overlap</strong> — the threats
+                and defences that emerge once you put a learning system into a
+                hostile environment.
+              </p>
+
+              <p>
+                Outside the lecture hall I'm usually playing basketball or
+                football, or watching films when the weather's against me.
+                The hobbies section further down has more on that.
+              </p>
+            </div>
+
+            <!-- Skills column (5) -->
+            <div class="col-md-5">
+              <p class="card-tag">Comfort levels</p>
+              <h2>Tech I work with</h2>
+              <hr class="banner-divider" style="margin: 1rem 0 1.5rem 0;" />
+
+              <!--
+                Each skill row has a label, a percentage, and a coloured
+                bar that visually fills to that percentage.
+              -->
+              <div class="skill-row">
+                <div class="skill-name">
+                  <span>HTML &amp; CSS</span><span>80%</span>
+                </div>
+                <div
+                  class="skill-bar"
+                  role="progressbar"
+                  aria-valuenow="80"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-label="HTML and CSS proficiency">
+                  <div class="skill-bar-fill" style="width: 80%;"></div>
+                </div>
+              </div>
+
+              <div class="skill-row">
+                <div class="skill-name">
+                  <span>JavaScript</span><span>70%</span>
+                </div>
+                <div
+                  class="skill-bar"
+                  role="progressbar"
+                  aria-valuenow="70"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-label="JavaScript proficiency">
+                  <div class="skill-bar-fill" style="width: 70%;"></div>
+                </div>
+              </div>
+
+              <div class="skill-row">
+                <div class="skill-name">
+                  <span>Python</span><span>78%</span>
+                </div>
+                <div
+                  class="skill-bar"
+                  role="progressbar"
+                  aria-valuenow="78"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-label="Python proficiency">
+                  <div class="skill-bar-fill" style="width: 78%;"></div>
+                </div>
+              </div>
+
+              <div class="skill-row">
+                <div class="skill-name">
+                  <span>C</span><span>72%</span>
+                </div>
+                <div
+                  class="skill-bar"
+                  role="progressbar"
+                  aria-valuenow="72"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-label="C language proficiency">
+                  <div class="skill-bar-fill" style="width: 72%;"></div>
+                </div>
+              </div>
+
+              <div class="skill-row">
+                <div class="skill-name">
+                  <span>Git &amp; GitHub</span><span>75%</span>
+                </div>
+                <div
+                  class="skill-bar"
+                  role="progressbar"
+                  aria-valuenow="75"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-label="Git and GitHub proficiency">
+                  <div class="skill-bar-fill" style="width: 75%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           SECTION 2 — Education / experience timeline
+           ======================================================= -->
+      <section class="section section-alt" aria-labelledby="timeline-heading">
+        <div class="container">
+          <div class="section-title">
+            <h2 id="timeline-heading">My journey so far</h2>
+            <p class="subtitle">School, university, projects — in order</p>
+            <div class="title-line"></div>
+          </div>
+
+          <div class="row justify-content-center">
+            <div class="col-lg-8">
+              <ol class="timeline">
+                <li class="timeline-item">
+                  <span class="timeline-date">2022</span>
+                  <h4>Finishing middle school</h4>
+                  <p>
+                    Wrapped up middle school and started thinking seriously
+                    about which direction to take next. Computing wasn't the
+                    obvious answer yet, but the curiosity was already there.
+                  </p>
+                </li>
+
+                <li class="timeline-item">
+                  <span class="timeline-date">2023</span>
+                  <h4>Started university</h4>
+                  <p>
+                    Began my degree at the
+                    <a
+                      href="https://www.abdn.ac.uk/"
+                      target="_blank"
+                      rel="noopener noreferrer">University of Aberdeen</a>.
+                    Took the first year working out what I actually wanted
+                    to focus on long-term.
+                  </p>
+                </li>
+
+                <li class="timeline-item">
+                  <span class="timeline-date">2025</span>
+                  <h4>Switched to Computing Science &mdash; first real project</h4>
+                  <p>
+                    Made the move into Computing Science. Built my first proper
+                    coursework project (a small RPG game in CS1527) and finally
+                    saw the difference between writing code and building
+                    software.
+                  </p>
+                </li>
+
+                <li class="timeline-item">
+                  <span class="timeline-date">2026 &mdash; Now</span>
+                  <h4>Building this site (CA2)</h4>
+                  <p>
+                    Working through first year. This portfolio + chat
+                    application is the second coursework: my first time wiring
+                    a Node.js back-end to a real-time front-end, and the first
+                    time I've seen WebSockets do their thing.
+                  </p>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           SECTION 3 — Modules / courses I've taken
+           ======================================================= -->
+      <section class="section" aria-labelledby="modules-heading">
+        <div class="container">
+          <div class="section-title">
+            <h2 id="modules-heading">Courses I've taken</h2>
+            <p class="subtitle">A selection of modules that shaped how I think</p>
+            <div class="title-line"></div>
+          </div>
+
+          <div class="row g-4">
+            <!-- Each card represents one module / course. -->
+            <div class="col-md-6 col-lg-4">
+              <article class="interest-card">
+                <span class="icon" aria-hidden="true">
+                  <i class="bi bi-mortarboard"></i>
+                </span>
+                <span class="card-tag">CS1029</span>
+                <h3>Foundations of Computing</h3>
+                <p>The introductory module — what computers actually do under the layers of software, and the basic vocabulary the rest of the degree builds on.</p>
+              </article>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <article class="interest-card">
+                <span class="icon" aria-hidden="true">
+                  <i class="bi bi-diagram-3"></i>
+                </span>
+                <span class="card-tag">CS1032</span>
+                <h3>Programming Foundations</h3>
+                <p>First serious programming module — basics of writing, reading, and debugging code. Most of my Python comfort came from this one.</p>
+              </article>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <article class="interest-card">
+                <span class="icon" aria-hidden="true">
+                  <i class="bi bi-globe2"></i>
+                </span>
+                <span class="card-tag">CS1527</span>
+                <h3>Software Development</h3>
+                <p>Object-oriented programming and a real coursework project — I built a small RPG game for this one. First time I had to think about <em>maintainable</em> code, not just code that runs.</p>
+              </article>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <article class="interest-card">
+                <span class="icon" aria-hidden="true">
+                  <i class="bi bi-cpu"></i>
+                </span>
+                <span class="card-tag">CS1534</span>
+                <h3>Computer Systems</h3>
+                <p>How the machine itself works underneath the code — CPU, memory, the operating system, and where programs actually live while they run.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           SECTION 4 — Hobbies + leisure
+           ======================================================= -->
+      <section class="section section-alt" aria-labelledby="hobbies-heading">
+        <div class="container">
+          <div class="section-title">
+            <h2 id="hobbies-heading">Things I do for fun</h2>
+            <p class="subtitle">Outside the screen, mostly</p>
+            <div class="title-line"></div>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-4">
+              <article class="interest-card">
+                <span class="icon" aria-hidden="true">
+                  <i class="bi bi-trophy"></i>
+                </span>
+                <span class="card-tag">Hobby</span>
+                <h3>Basketball</h3>
+                <p>I've played for years. The thing I like most is how the
+                game forces you to read everyone else on the court at once —
+                strategy, fitness and trust all in the same minute.</p>
+              </article>
+            </div>
+            <div class="col-md-4">
+              <article class="interest-card">
+                <span class="icon" aria-hidden="true">
+                  <i class="bi bi-flag-fill"></i>
+                </span>
+                <span class="card-tag">Hobby</span>
+                <h3>Football</h3>
+                <p>Whether playing or watching, football is the one sport I'll
+                always make time for. There's a satisfaction in a well-worked
+                team move that very little else matches.</p>
+              </article>
+            </div>
+            <div class="col-md-4">
+              <article class="interest-card">
+                <span class="icon" aria-hidden="true">
+                  <i class="bi bi-film"></i>
+                </span>
+                <span class="card-tag">Hobby</span>
+                <h3>Film &amp; Cinema</h3>
+                <p>I'll happily lose an evening to a good film. Lately I've
+                been working through older directors I missed first time round
+                — the older the film, the more interesting the choices a
+                director had to make with limited tech.</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- An external link to give the page a content "Add external links" hit -->
+          <p class="text-center mt-4">
+            Curious what's behind these hobbies? Read more on
+            <a
+              href="https://en.wikipedia.org/wiki/Hobby"
+              target="_blank"
+              rel="noopener noreferrer">Wikipedia's article on hobbies</a>.
+          </p>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           SECTION 5 — Projects I've worked on
+           ======================================================= -->
+      <section class="section" aria-labelledby="projects-heading">
+        <div class="container">
+          <div class="row align-items-center g-5">
+            <!-- Image column -->
+            <div class="col-lg-5">
+              <!--
+                Image: free-to-use photo from Unsplash — programming code on
+                screen. Replace with a screenshot of one of the actual
+                projects if available.
+              -->
+              <img
+                src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=900&q=70"
+                alt="Lines of programming code on a screen, representing projects worked on during the degree"
+                class="img-fluid rounded shadow"
+                loading="lazy" />
+              <p class="text-muted small mt-2">
+                Photo from
+                <a
+                  href="https://unsplash.com/"
+                  target="_blank"
+                  rel="noopener noreferrer">Unsplash</a> (free licence).
+              </p>
+            </div>
+
+            <!-- Text column -->
+            <div class="col-lg-7">
+              <p class="card-tag">Projects</p>
+              <h2 id="projects-heading">Projects I've worked on</h2>
+              <hr class="banner-divider" style="margin: 1rem 0 1.5rem 0;" />
+
+              <ul class="list-unstyled" style="line-height: 1.9;">
+                <li>
+                  <i class="bi bi-folder-fill text-warning me-2" aria-hidden="true"></i>
+                  <strong>Aberdeen Tourism Website (CA1) &mdash;</strong>
+                  a multi-page Bootstrap site about the city of Aberdeen,
+                  my first proper coursework on the front-end side of the
+                  degree. The structure of <em>this</em> site originally
+                  came from there.
+                </li>
+                <li>
+                  <i class="bi bi-folder-fill text-warning me-2" aria-hidden="true"></i>
+                  <strong>RPG Game (CS1527) &mdash;</strong> a small
+                  role-playing game built in Java. First time I had to
+                  think about classes, inheritance, and what code looks
+                  like when other people might have to read it.
+                </li>
+                <li>
+                  <i class="bi bi-folder-fill text-warning me-2" aria-hidden="true"></i>
+                  <strong>This site (CA2) &mdash;</strong> portfolio +
+                  real-time chat application built on Node.js, Express,
+                  and Socket.io. The chat side was new ground &mdash;
+                  first time I've wired up WebSockets.
+                </li>
+              </ul>
+
+              <p class="mt-3">
+                Want to chat about any of this? Pop over to the
+                <a href="chat.html">chat room</a> and say hello.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         FOOTER (identical to index.html)
+         ========================================================= -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-5">
+            <div class="footer-brand">Leith Issoufou<span>.</span></div>
+            <p class="small">
+              Personal portfolio + real-time chat. Built with HTML5, CSS,
+              Bootstrap 5, Node.js and Socket.io for CA2.
+            </p>
+          </div>
+          <div class="col-md-3 col-6">
+            <h5>Pages</h5>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Me</a></li>
+              <li><a href="chat.html">Chat</a></li>
+            </ul>
+          </div>
+          <div class="col-md-4 col-6">
+            <h5>Built With</h5>
+            <ul>
+              <li>
+                <a
+                  href="https://getbootstrap.com/"
+                  target="_blank"
+                  rel="noopener noreferrer">Bootstrap 5</a>
+              </li>
+              <li>
+                <a
+                  href="https://nodejs.org/"
+                  target="_blank"
+                  rel="noopener noreferrer">Node.js</a>
+              </li>
+              <li>
+                <a
+                  href="https://socket.io/"
+                  target="_blank"
+                  rel="noopener noreferrer">Socket.io</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <hr class="footer-divider" />
+        <div class="row footer-bottom">
+          <div class="col-md-8">
+            <p>&copy; 2026 Leith Issoufou. Created for educational purposes (CA2 — Programming Exercise 2).</p>
+          </div>
+          <div class="col-md-4 text-md-end">
+            <p>Icons: <a href="https://icons.getbootstrap.com/" target="_blank" rel="noopener noreferrer">Bootstrap Icons</a></p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc4s9bIOgUxi8T/jzmokwIxHT9pVAqY+ziLSKQU3v4Dm"
+      crossorigin="anonymous"></script>
+  </body>
+</html>
